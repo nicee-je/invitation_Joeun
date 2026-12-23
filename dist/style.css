@@ -72,11 +72,30 @@ h2 {
   letter-spacing: -0.7px;
   margin: 9px 0 9px;
 }
+img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
 .eyebrow {
   font-size: 10px;
   letter-spacing: 3px;
   color: var(--olive);
   font-weight: 500;
+}
+.photo-surface {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+.hero-photo,
+.gallery-album,
+.lightbox-stage {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .topline {
   position: absolute;
@@ -117,14 +136,15 @@ h1 {
   overflow: hidden;
   background: #1d1d1d;
 }
-.hero-photo img {
+.hero-photo > .photo-surface {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
+  background-image: url("assets/main.jpg");
+  background-size: contain;
+  background-position: center bottom;
 }
 .hero-sparkles {
   position: absolute;
@@ -505,13 +525,12 @@ h1 {
   box-shadow: 2px 4px 9px #0008;
   animation: record-spin 8s linear infinite;
 }
-.gallery .gallery-record img {
+.gallery .gallery-record .photo-surface {
   position: absolute;
   inset: 32%;
   width: 36%;
   height: 36%;
   border-radius: 50%;
-  object-fit: cover;
 }
 .gallery-record::after {
   content: "";
@@ -535,14 +554,13 @@ h1 {
   padding: 0;
   box-shadow: 0 4px 12px #0008;
 }
-.gallery img {
+.gallery .photo-surface {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
 #gallery-cover-image {
-  object-position: 35% center;
+  background-position: 35% center;
 }
 .gallery button:focus-visible {
   outline-color: var(--olive);
@@ -968,12 +986,12 @@ dialog p {
   margin: auto;
   touch-action: pan-y;
 }
-.lightbox-stage img {
+.lightbox-stage .photo-surface {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
+  background-size: contain;
+  background-position: center;
 }
 #photo-index {
   position: absolute;

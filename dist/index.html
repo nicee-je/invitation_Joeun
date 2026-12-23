@@ -22,15 +22,15 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://invitation-joeun.vercel.app/assets/gallery/photo-20.jpg" />
     <meta property="og:type" content="website" />
-    <link rel="stylesheet" href="style.css?v=family-nowrap-44" />
+    <link rel="stylesheet" href="style.css?v=joeun-photo-surfaces-46" />
     <script src="config.js?v=kakao-36" defer></script>
-    <script src="app.js?v=gallery-refine-43" defer></script>
+    <script src="app.js?v=joeun-photo-surfaces-46" defer></script>
   </head>
   <body>
     <main id="invitation">
       <header class="hero" id="home">
         <div class="hero-photo">
-          <img src="assets/main.jpg" alt="윤석과 조은의 웨딩 사진" />
+          <div class="photo-surface" role="img" aria-label="윤석과 조은의 웨딩 사진"></div>
           <div class="topline">
             <span>THE WEDDING OF</span><span>27. 02. 13</span>
           </div>
@@ -97,10 +97,10 @@
         <div class="gallery">
           <button class="gallery-album" id="gallery-cover" aria-label="웨딩 사진 크게 보기">
             <span class="gallery-record" aria-hidden="true">
-              <img id="gallery-record-image" alt="" />
+              <span id="gallery-record-image" class="photo-surface"></span>
             </span>
             <span class="gallery-cover">
-              <img id="gallery-cover-image" alt="웨딩 앨범 커버" />
+              <span id="gallery-cover-image" class="photo-surface" role="img" aria-label="웨딩 앨범 커버"></span>
             </span>
           </button>
         </div>
@@ -213,7 +213,7 @@
     <dialog id="lightbox">
       <button class="close" aria-label="사진 닫기"><span aria-hidden="true">×</span></button>
       <div class="lightbox-stage">
-        <img id="large-photo" alt="" />
+        <div id="large-photo" class="photo-surface" role="img" aria-label="웨딩앨범 사진"></div>
       </div>
       <div id="photo-index" aria-live="polite"><span></span></div>
     </dialog>

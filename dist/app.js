@@ -1,5 +1,9 @@
 "use strict";
 document.addEventListener("contextmenu", (event) => event.preventDefault());
+for (const image of document.images) image.draggable = false;
+document.addEventListener("dragstart", (event) => {
+  if (event.target instanceof HTMLImageElement) event.preventDefault();
+});
 document.addEventListener("keydown", (event) => {
   if (event.key === "F12") event.preventDefault();
 });
@@ -162,10 +166,17 @@ for (const event of ["play", "playing", "pause", "ended", "error"]) {
 const galleryPhotos = config.photos.slice(0, 20);
 let activePhoto = 0,
   swipeStart = null;
+function setPhotoSurface(element, source, label) {
+  const url = new URL(source, document.baseURI).href;
+  element.style.backgroundImage = `url(${JSON.stringify(url)})`;
+  if (label) element.setAttribute("aria-label", label);
+}
 function renderPhoto() {
-  const img = $("#large-photo");
-  img.src = galleryPhotos[activePhoto];
-  img.alt = `웨딩앨범 사진 ${activePhoto + 1}`;
+  setPhotoSurface(
+    $("#large-photo"),
+    galleryPhotos[activePhoto],
+    `웨딩앨범 사진 ${activePhoto + 1}`,
+  );
   $("#photo-index span").textContent =
     `${activePhoto + 1} / ${galleryPhotos.length}`;
 }
@@ -174,8 +185,8 @@ function move(delta) {
     (activePhoto + delta + galleryPhotos.length) % galleryPhotos.length;
   renderPhoto();
 }
-$("#gallery-cover-image").src = galleryPhotos[11];
-$("#gallery-record-image").src = galleryPhotos[11];
+setPhotoSurface($("#gallery-cover-image"), galleryPhotos[11]);
+setPhotoSurface($("#gallery-record-image"), galleryPhotos[11]);
 $("#gallery-cover").onclick = () => {
   activePhoto = 0;
   renderPhoto();
