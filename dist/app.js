@@ -164,21 +164,64 @@ for (const event of ["play", "playing", "pause", "ended", "error"]) {
   music.addEventListener(event, updateMusicButton);
 }
 const galleryPhotos = config.photos.slice(0, 20);
+const photoCache = new Map();
 let activePhoto = 0,
+  displayedPhoto = null,
+  photoRequest = 0,
+  galleryOpening = false,
   swipeStart = null;
+function preparePhoto(source) {
+  const url = new URL(source, document.baseURI).href;
+  if (photoCache.has(url)) {
+    const cached = photoCache.get(url);
+    photoCache.delete(url);
+    photoCache.set(url, cached);
+    return cached;
+  }
+  const image = new Image();
+  image.decoding = "async";
+  image.src = url;
+  const ready = image.decode().then(() => image).catch((error) => {
+    if (photoCache.get(url) === ready) photoCache.delete(url);
+    throw error;
+  });
+  photoCache.set(url, ready);
+  while (photoCache.size > 6) photoCache.delete(photoCache.keys().next().value);
+  return ready;
+}
+function prefetchPhotos(index) {
+  for (const offset of [1, 2, -1]) {
+    const next = (index + offset + galleryPhotos.length) % galleryPhotos.length;
+    preparePhoto(galleryPhotos[next]).catch(() => {});
+  }
+}
 function setPhotoSurface(element, source, label) {
   const url = new URL(source, document.baseURI).href;
   element.style.backgroundImage = `url(${JSON.stringify(url)})`;
   if (label) element.setAttribute("aria-label", label);
 }
-function renderPhoto() {
-  setPhotoSurface(
-    $("#large-photo"),
-    galleryPhotos[activePhoto],
-    `웨딩앨범 사진 ${activePhoto + 1}`,
-  );
-  $("#photo-index span").textContent =
-    `${activePhoto + 1} / ${galleryPhotos.length}`;
+async function renderPhoto() {
+  const request = ++photoRequest;
+  const index = activePhoto;
+  const wasOpen = $("#lightbox").open;
+  $(".lightbox-stage").setAttribute("aria-busy", "true");
+  try {
+    const image = await preparePhoto(galleryPhotos[index]);
+    if (request !== photoRequest || (wasOpen && !$("#lightbox").open)) return false;
+    setPhotoSurface($("#large-photo"), image.src, `웨딩앨범 사진 ${index + 1}`);
+    displayedPhoto = index;
+    $("#photo-index span").textContent = `${index + 1} / ${galleryPhotos.length}`;
+    prefetchPhotos(index);
+    return true;
+  } catch {
+    if (request === photoRequest && (!wasOpen || $("#lightbox").open)) {
+      if (displayedPhoto !== null) activePhoto = displayedPhoto;
+      toast("사진을 불러오지 못했어요. 다시 넘겨 주세요.");
+    }
+    return false;
+  } finally {
+    if (request === photoRequest) $(".lightbox-stage").removeAttribute("aria-busy");
+  }
 }
 function move(delta) {
   activePhoto =
@@ -187,13 +230,27 @@ function move(delta) {
 }
 setPhotoSurface($("#gallery-cover-image"), galleryPhotos[11]);
 setPhotoSurface($("#gallery-record-image"), galleryPhotos[11]);
-$("#gallery-cover").onclick = () => {
-  activePhoto = 0;
-  renderPhoto();
-  $("#lightbox").showModal();
-  $("#lightbox").dataset.viewportHeight = window.visualViewport?.height || window.innerHeight;
-  syncHeroPhotoHeight();
+const galleryPreloadObserver = new IntersectionObserver((entries) => {
+  if (!entries.some((entry) => entry.isIntersecting)) return;
+  preparePhoto(galleryPhotos[0]).catch(() => {});
+  galleryPreloadObserver.disconnect();
+}, { rootMargin: "300px" });
+galleryPreloadObserver.observe($("#gallery-cover"));
+$("#gallery-cover").onclick = async () => {
+  if (galleryOpening || $("#lightbox").open) return;
+  galleryOpening = true;
+  $("#gallery-cover").setAttribute("aria-busy", "true");
   if (music.paused) playMusic();
+  try {
+    activePhoto = 0;
+    if (!(await renderPhoto()) || desktop.matches) return;
+    $("#lightbox").showModal();
+    $("#lightbox").dataset.viewportHeight = window.visualViewport?.height || window.innerHeight;
+    syncHeroPhotoHeight();
+  } finally {
+    galleryOpening = false;
+    $("#gallery-cover").removeAttribute("aria-busy");
+  }
 };
 $(".lightbox-stage").addEventListener(
   "touchstart",
@@ -221,7 +278,12 @@ for (const dialog of document.querySelectorAll("dialog")) {
     .querySelector(".close")
     ?.addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => {
-    if (dialog.id === "lightbox") delete dialog.dataset.viewportHeight;
+    if (dialog.id === "lightbox") {
+      delete dialog.dataset.viewportHeight;
+      photoRequest++;
+      swipeStart = null;
+      $(".lightbox-stage").removeAttribute("aria-busy");
+    }
     document.body.style.overflow = document.querySelector("dialog[open]")
       ? "hidden"
       : "";
