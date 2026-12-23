@@ -22,9 +22,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://invitation-joeun.vercel.app/assets/gallery/photo-20.jpg" />
     <meta property="og:type" content="website" />
-    <link rel="stylesheet" href="style.css?v=contact-divider-42" />
+    <link rel="stylesheet" href="style.css?v=family-nowrap-44" />
     <script src="config.js?v=kakao-36" defer></script>
-    <script src="app.js?v=contact-divider-39" defer></script>
+    <script src="app.js?v=gallery-refine-43" defer></script>
   </head>
   <body>
     <main id="invitation">
@@ -63,8 +63,8 @@
           행복하게 살겠습니다.
         </p>
         <div class="family">
-          <p>최효일 · 현춘자 <small>의 아들</small> <strong>윤석</strong></p>
-          <p>김현덕 · 조천명 <small>의 딸</small> <strong>조은</strong></p>
+          <p><span>최효일 · 현춘자</span><small>의 아들</small><strong>윤석</strong></p>
+          <p><span>김현덕 · 조천명</span><small>의 딸</small><strong>조은</strong></p>
         </div>
         <button class="outline" id="contact-open">
           ♡ &nbsp; 신랑 · 신부에게 연락하기
@@ -95,14 +95,14 @@
       <section class="gallery-section" id="gallery">
         <p class="eyebrow">OUR WEDDING PHOTO</p>
         <div class="gallery">
-          <div class="gallery-album">
+          <button class="gallery-album" id="gallery-cover" aria-label="웨딩 사진 크게 보기">
             <span class="gallery-record" aria-hidden="true">
               <img id="gallery-record-image" alt="" />
             </span>
-            <button id="gallery-cover" aria-label="웨딩 사진 크게 보기">
+            <span class="gallery-cover">
               <img id="gallery-cover-image" alt="웨딩 앨범 커버" />
-            </button>
-          </div>
+            </span>
+          </button>
         </div>
         <div class="music-player" role="group" aria-label="배경 음악">
           <button id="music-toggle" aria-label="배경 음악 재생" aria-pressed="false">
@@ -140,6 +140,13 @@
           ><button id="kakao-navi">
             <b class="kakao-icon">↗</b> 카카오 길찾기
           </button>
+        </div>
+        <div class="travel">
+          <h4>🌸 &nbsp; 화환 안내</h4>
+          <p>
+            귀한 발걸음과 따뜻한 축복만으로도 더없이 감사하겠습니다.<br />
+            축하 화환은 정중히 사양하오니 양해 부탁드립니다.
+          </p>
         </div>
         <div class="travel">
           <h4>🚗 &nbsp; 주차 안내</h4>
@@ -208,12 +215,6 @@
       <div class="lightbox-stage">
         <img id="large-photo" alt="" />
       </div>
-      <button id="photo-prev" class="photo-nav" aria-label="이전 사진">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
-      </button>
-      <button id="photo-next" class="photo-nav" aria-label="다음 사진">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
-      </button>
       <div id="photo-index" aria-live="polite"><span></span></div>
     </dialog>
     <div id="toast" role="status" aria-live="polite"></div>

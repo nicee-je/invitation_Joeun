@@ -134,6 +134,13 @@ $("#calendar-save").onclick = () => {
 };
 const music = $("#wedding-music");
 const musicToggle = $("#music-toggle");
+const musicTrack = $(".music-track-scroll");
+const musicTrackObserver = new IntersectionObserver((entries) => {
+  if (!entries.some((entry) => entry.isIntersecting)) return;
+  musicTrack.classList.add("is-started");
+  musicTrackObserver.disconnect();
+});
+musicTrackObserver.observe($(".music-track"));
 function updateMusicButton() {
   const playing = !music.paused && !music.ended;
   musicToggle.setAttribute("aria-pressed", String(playing));
@@ -177,8 +184,6 @@ $("#gallery-cover").onclick = () => {
   syncHeroPhotoHeight();
   if (music.paused) playMusic();
 };
-$("#photo-prev").onclick = () => move(-1);
-$("#photo-next").onclick = () => move(1);
 $(".lightbox-stage").addEventListener(
   "touchstart",
   (e) => {
@@ -200,10 +205,6 @@ $(".lightbox-stage").addEventListener(
   },
   { passive: true },
 );
-$("#lightbox").addEventListener("keydown", (e) => {
-  if (e.key === "ArrowLeft") move(-1);
-  if (e.key === "ArrowRight") move(1);
-});
 for (const dialog of document.querySelectorAll("dialog")) {
   dialog
     .querySelector(".close")

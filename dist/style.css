@@ -249,13 +249,29 @@ h1 {
   padding-top: 25px;
   font-family: var(--serif);
   line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.family p {
+  display: grid;
+  grid-template-columns: max-content 48px max-content;
+  align-items: baseline;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  white-space: nowrap;
+}
+.family p > span {
+  text-align: left;
 }
 .family small {
   font-size: 11px;
-  padding: 0 12px;
+  padding: 0;
+  text-align: center;
   color: var(--muted);
 }
 .family strong {
+  text-align: right;
   font-size: 17px;
   font-weight: 500;
 }
@@ -433,14 +449,20 @@ h1 {
   display: flex;
   width: max-content;
   animation: music-scroll-right 14s linear infinite;
+  animation-play-state: paused;
+}
+.music-track-scroll.is-started {
+  animation-play-state: running;
 }
 .music-track-scroll span {
   flex-shrink: 0;
   white-space: nowrap;
 }
 @keyframes music-scroll-right {
-  from { left: 0; transform: translateX(-100%); }
-  to { left: 100%; transform: translateX(0); }
+  0%, 10% { left: 0; transform: translateX(0); }
+  45%, 50% { left: 100%; transform: translateX(0); }
+  50.001% { left: 0; transform: translateX(-100%); }
+  90%, 100% { left: 0; transform: translateX(0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .music-track-scroll { animation: none; left: 0; transform: none; }
@@ -450,6 +472,8 @@ h1 {
   margin: 38px auto 0;
 }
 .gallery-album {
+  display: block;
+  padding: 0;
   position: relative;
   width: 100%;
   aspect-ratio: 1.5;
@@ -500,7 +524,8 @@ h1 {
   border-radius: 50%;
   background: #eee;
 }
-.gallery button {
+.gallery-cover {
+  display: block;
   position: absolute;
   z-index: 1;
   left: 0;
@@ -969,35 +994,6 @@ dialog p {
   display: inline-block;
   transform: scale(0.75);
 }
-.photo-nav {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 64px;
-  padding: 0;
-  color: white;
-  background: none;
-}
-.photo-nav svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 1px 2px #000b);
-}
-#photo-prev {
-  left: env(safe-area-inset-left, 0px);
-}
-#photo-next {
-  right: env(safe-area-inset-right, 0px);
-}
 #toast {
   position: fixed;
   bottom: 85px;
@@ -1038,9 +1034,6 @@ dialog p {
   }
   h1 {
     font-size: 37px;
-  }
-  .family small {
-    padding: 0 7px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
