@@ -3,6 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href="assets/main.jpg" as="image" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Nanum+Brush+Script&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400;500;600&amp;display=swap" />
+    <script>
+      // Set the visible height before the intro's first paint.
+      document.documentElement.style.setProperty(
+        "--hero-viewport-height",
+        `${window.visualViewport?.height || window.innerHeight}px`,
+      );
+    </script>
     <meta name="theme-color" content="#f8f6f0" />
     <title>윤석과 조은, 결혼합니다.</title>
     <meta
@@ -22,9 +33,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://invitation-joeun.vercel.app/assets/gallery/photo-20.jpg" />
     <meta property="og:type" content="website" />
-    <link rel="stylesheet" href="style.css?v=joeun-photo-surfaces-46" />
+    <link rel="stylesheet" href="style.css?v=joeun-intro-fit-48" />
     <script src="config.js?v=kakao-36" defer></script>
-    <script src="app.js?v=joeun-photo-ready-47" defer></script>
+    <script src="app.js?v=joeun-intro-fit-48" defer></script>
   </head>
   <body>
     <main id="invitation">
@@ -115,7 +126,7 @@
             </div>
           </div>
         </div>
-        <audio id="wedding-music" src="assets/audio/namgwa-yeo.mp3" preload="auto" loop></audio>
+        <audio id="wedding-music" src="assets/audio/namgwa-yeo.mp3" preload="none" loop></audio>
       </section>
       <section class="location-section" id="location">
         <p class="eyebrow">LOCATION</p>

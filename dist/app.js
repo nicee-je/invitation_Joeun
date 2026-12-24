@@ -10,6 +10,9 @@ document.addEventListener("keydown", (event) => {
 const config = window.WEDDING;
 const $ = (s) => document.querySelector(s);
 const bottomNav = $(".bottom-nav");
+let heroViewportWidth = window.innerWidth;
+let heroViewportHeight = parseFloat(document.documentElement.style.getPropertyValue("--hero-viewport-height")) || null;
+let heroPhotoHeight = null;
 function syncBottomNavHeight() {
   document.documentElement.style.setProperty(
     "--bottom-nav-height",
@@ -17,15 +20,24 @@ function syncBottomNavHeight() {
   );
   syncHeroPhotoHeight();
 }
-new ResizeObserver(syncBottomNavHeight).observe(bottomNav);
+new ResizeObserver(syncBottomNavHeight).observe(bottomNav, { box: "border-box" });
 syncBottomNavHeight();
 function syncHeroPhotoHeight() {
   const viewport = window.visualViewport;
   const viewportHeight = viewport?.height || window.innerHeight;
-  document.documentElement.style.setProperty(
-    "--hero-photo-height",
-    `${Math.max(0, viewportHeight - bottomNav.getBoundingClientRect().height)}px`,
-  );
+  if (heroViewportHeight === null || window.innerWidth !== heroViewportWidth) {
+    heroViewportWidth = window.innerWidth;
+    heroViewportHeight = viewportHeight;
+  } else if (!viewport || viewport.scale === 1) {
+    // Browser controls may appear after initial layout. Never grow the intro
+    // when those controls retract as the reader starts scrolling.
+    heroViewportHeight = Math.min(heroViewportHeight, viewportHeight);
+  }
+  const nextHeight = Math.max(0, heroViewportHeight - bottomNav.getBoundingClientRect().height);
+  if (nextHeight !== heroPhotoHeight) {
+    heroPhotoHeight = nextHeight;
+    document.documentElement.style.setProperty("--hero-photo-height", `${nextHeight}px`);
+  }
   const lightbox = $("#lightbox");
   if (lightbox.open) {
     const lockedHeight = Math.min(Number(lightbox.dataset.viewportHeight) || viewportHeight, viewportHeight);
@@ -35,6 +47,7 @@ function syncHeroPhotoHeight() {
   }
 }
 window.addEventListener("resize", syncHeroPhotoHeight);
+window.addEventListener("pageshow", syncHeroPhotoHeight);
 window.visualViewport?.addEventListener("resize", syncHeroPhotoHeight);
 window.visualViewport?.addEventListener("scroll", syncHeroPhotoHeight);
 let toastTimer;
