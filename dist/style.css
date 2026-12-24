@@ -6,7 +6,7 @@
   --line: #dedfd3;
   --serif: "Noto Serif KR", serif;
   --eng: "Cormorant Garamond", serif;
-  --bottom-nav-height: calc(81px + env(safe-area-inset-bottom));
+  --bottom-nav-height: calc(65px + env(safe-area-inset-bottom));
 }
 * {
   box-sizing: border-box;
@@ -810,9 +810,9 @@ h1 {
   background: #faf8f3ee;
   backdrop-filter: blur(10px);
   border-top: 1px solid var(--line);
-  padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
   z-index: 4;
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.4;
 }
 .bottom-nav a {
@@ -820,8 +820,8 @@ h1 {
   flex: 1;
   align-items: center;
   justify-content: center;
-  min-height: 60px;
-  padding: 12px 4px;
+  min-height: 48px;
+  padding: 10px 4px;
   white-space: nowrap;
 }
 dialog {
